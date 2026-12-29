@@ -25,9 +25,9 @@ export default function Shell({ role, children }: { role: 'student' | 'teacher';
     const { data: p } = await supa().from('profiles').select('*').eq('id', data.session.user.id).single();
     if (!p || p.archived) { await supa().auth.signOut(); return router.replace('/login'); }
     if (p.role !== role) return router.replace(p.role === 'teacher' ? '/teacher' : '/student');
-    setProfile(p as Profile);
+    setProfile(p as Profile); try { sessionStorage.setItem('epa:profile', JSON.stringify(p)); } catch {}
   };
-  useEffect(() => { load(); setDark(document.documentElement.classList.contains('dark')); setOpen(localStorage.sidebar !== '0'); const on = () => setOnline(true), off = () => setOnline(false); window.addEventListener('online', on); window.addEventListener('offline', off); setOnline(navigator.onLine); return () => { window.removeEventListener('online', on); window.removeEventListener('offline', off); }; }, []);
+  useEffect(() => { try { const c = JSON.parse(sessionStorage.getItem('epa:profile') || 'null'); if (c && c.role === role) setProfile(c); } catch {} load(); setDark(document.documentElement.classList.contains('dark')); setOpen(localStorage.sidebar !== '0'); const on = () => setOnline(true), off = () => setOnline(false); window.addEventListener('online', on); window.addEventListener('offline', off); setOnline(navigator.onLine); return () => { window.removeEventListener('online', on); window.removeEventListener('offline', off); }; }, []);
   useEffect(() => setMobile(false), [path]);
   const toggleDark = () => { const d = !dark; setDark(d); document.documentElement.classList.toggle('dark', d); localStorage.theme = d ? 'dark' : 'light'; };
   if (!profile) return <div className="min-h-screen grid place-items-center"><Spinner /></div>;
@@ -41,7 +41,7 @@ export default function Shell({ role, children }: { role: 'student' | 'teacher';
         <div className="p-2 border-t border-white/10 space-y-0.5">
           <button onClick={toggleDark} className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-white/70 hover:bg-white/10">{dark ? <I.Sun size={18} /> : <I.Moon size={18} />}{open && (dark ? 'Light mode' : 'Dark mode')}</button>
           <button onClick={() => { setOpen(!open); localStorage.sidebar = open ? '0' : '1'; }} className="hidden md:flex w-full items-center gap-3 px-3 py-2 rounded-xl text-sm text-white/70 hover:bg-white/10">{open ? <I.PanelLeftClose size={18} /> : <I.PanelLeftOpen size={18} />}{open && 'Collapse'}</button>
-          <button onClick={async () => { await supa().auth.signOut(); router.replace('/login'); }} className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-white/70 hover:bg-white/10"><I.LogOut size={18} />{open && 'Sign out'}</button>
+          <button onClick={async () => { sessionStorage.removeItem('epa:profile'); await supa().auth.signOut(); router.replace('/login'); }} className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-white/70 hover:bg-white/10"><I.LogOut size={18} />{open && 'Sign out'}</button>
         </div>
       </aside>
       {mobile && <div className="fixed inset-0 z-30 bg-black/40 md:hidden" onClick={() => setMobile(false)} />}
