@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@theme { --color-navy: #0f2a4a; --color-navy-2: #17406d; --color-emerald-brand: #059669; --color-teal-brand: #0d9488; --font-sans: "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif; }
+:root { --bg: #f6f8fb; --card: #ffffff; --text: #0f1f33; --muted: #5b6b80; --line: #e3e8ef; }
+.dark { --bg: #0b1522; --card: #111f31; --text: #e8eef6; --muted: #9db0c6; --line: #1f3147; }
+html { background: var(--bg); color: var(--text); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 1rem; box-shadow: 0 1px 2px rgb(15 42 74 / 0.04), 0 4px 16px rgb(15 42 74 / 0.04); }
+.muted { color: var(--muted); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border-radius: .7rem; padding: .55rem 1rem; font-weight: 600; font-size: .9rem; transition: all .15s; cursor: pointer; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-primary { background: var(--color-navy); color: #fff; } .btn-primary:hover:not(:disabled) { background: var(--color-navy-2); }
+.dark .btn-primary { background: var(--color-teal-brand); }
+.btn-green { background: var(--color-emerald-brand); color: #fff; } .btn-green:hover:not(:disabled) { filter: brightness(1.08); }
+.btn-ghost { border: 1px solid var(--line); background: var(--card); color: var(--text); } .btn-ghost:hover:not(:disabled) { border-color: var(--color-teal-brand); }
+.btn-danger { background: #dc2626; color: #fff; }
+.input { width: 100%; border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: .6rem; padding: .5rem .7rem; font-size: .92rem; outline: none; }
+.input:focus { border-color: var(--color-teal-brand); box-shadow: 0 0 0 3px rgb(13 148 136 / .18); }
+.label { font-size: .78rem; font-weight: 600; color: var(--muted); display: block; margin-bottom: .25rem; }
+table.tbl { width: 100%; font-size: .88rem; border-collapse: collapse; } .tbl th { text-align: left; font-weight: 600; color: var(--muted); padding: .55rem .6rem; border-bottom: 1px solid var(--line); white-space: nowrap; cursor: default; } .tbl td { padding: .55rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.fade { animation: fade .25s ease; } @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media print { .no-print { display: none !important; } }
